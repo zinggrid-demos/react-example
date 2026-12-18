@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
@@ -5,7 +6,7 @@ import { mount, stubGridApi, clearGridApi } from './testUtils';
 
 beforeEach(() => {
   stubGridApi();
-  global.fetch = jest.fn(() => new Promise(() => {}));
+  global.fetch = vi.fn(() => new Promise(() => {}));
 });
 afterEach(clearGridApi);
 

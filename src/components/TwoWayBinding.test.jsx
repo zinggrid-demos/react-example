@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import React from 'react';
 import { Simulate } from 'react-dom/test-utils';
 import TwoWayBinding from './TwoWayBinding';
@@ -5,7 +6,7 @@ import { mount } from '../testUtils';
 
 let m, grid, log;
 beforeEach(() => {
-  log = jest.spyOn(console, 'log').mockImplementation(() => {});
+  log = vi.spyOn(console, 'log').mockImplementation(() => {});
   m = mount(<TwoWayBinding />);
   grid = m.container.querySelector('zing-grid');
 });

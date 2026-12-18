@@ -1,10 +1,11 @@
+import { vi } from 'vitest';
 import React from 'react';
 import Events from './Events';
 import { mount } from '../testUtils';
 
 let m, grid, log;
 beforeEach(() => {
-  log = jest.spyOn(console, 'log').mockImplementation(() => {});
+  log = vi.spyOn(console, 'log').mockImplementation(() => {});
   m = mount(<Events />);
   grid = m.container.querySelector('zing-grid');
 });

@@ -1,22 +1,23 @@
+import { vi } from 'vitest';
 import React from 'react';
 import { Simulate } from 'react-dom/test-utils';
 import ConditionalRendering from './ConditionalRendering';
 import { mount } from '../testUtils';
 
 beforeEach(() => {
-  jest.useFakeTimers();
-  global.fetch = jest.fn(url =>
+  vi.useFakeTimers();
+  global.fetch = vi.fn(url =>
     Promise.resolve({
       json: () =>
         Promise.resolve({ shows: [{ src: url }] })
     })
   );
 });
-afterEach(() => jest.useRealTimers());
+afterEach(() => vi.useRealTimers());
 
 const settle = async () => {
   for (let i = 0; i < 6; i++) await Promise.resolve();
-  jest.runAllTimers();
+  vi.runAllTimers();
 };
 
 const indexes = m =>

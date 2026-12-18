@@ -1,25 +1,26 @@
 {
   "name": "zinggrid-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "homepage": "/react-example",
   "private": true,
   "dependencies": {
     "react": "^16.0.0",
     "react-dom": "^16.0.0",
     "react-router-dom": "^4.2.2",
-    "react-scripts": "^2.1.2",
     "zinggrid": "^1.2.5"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "export CI=false && react-scripts build",
-    "test": "react-scripts test --env=jsdom --watchAll=false",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not ie <= 11",
-    "not op_mini all"
-  ]
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "^25.0.1",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  }
 }

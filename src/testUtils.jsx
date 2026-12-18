@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import React from 'react';
 import ReactDOM from 'react-dom';
 
@@ -17,12 +18,12 @@ export function mount(element) {
 }
 
 // <zing-grid> is a custom element that doesn't exist in jsdom, so give every
-// element the grid API as jest mocks. Returns the mocks for assertions.
+// element the grid API as vitest mocks. Returns the mocks for assertions.
 export function stubGridApi() {
   const api = {
-    setData: jest.fn(),
-    setPager: jest.fn(),
-    setCaption: jest.fn()
+    setData: vi.fn(),
+    setPager: vi.fn(),
+    setCaption: vi.fn()
   };
   Object.keys(api).forEach(k => {
     HTMLElement.prototype[k] = api[k];
