@@ -13,7 +13,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "export CI=false && react-scripts build",
-    "test": "react-scripts test --env=jsdom",
+    "test": "react-scripts test --env=jsdom --watchAll=false",
     "eject": "react-scripts eject"
   },
   "browserslist": [
